@@ -22,11 +22,11 @@
 #define I2C_SCL        22
 
 // ==================== Stepper Parameters ====================
-// 28BYJ-48 Stepper Motor: 2048 steps per revolution in 8-step half-step mode
-const long STEPS_PER_REV = 2048;
-const long MAX_STEPS = STEPS_PER_REV * 2; // Limit: +/- 2 full revolutions (+/- 4096 steps)
+// 28BYJ-48: 2048 full steps, or 4096 half-steps, per output shaft revolution
+const long STEPS_PER_REV = 2048; // full steps
+const long MAX_STEPS = STEPS_PER_REV * 2; // Limit: +/- 4096 half-steps (about +/- 1 revolution)
 
-// 8-Step Half-Step Sequence Matrix for Smooth Acceleration & Rotation
+// 8-Step Half-Step Sequence Matrix for Smooth Rotation
 const int stepMatrix[8][4] = {
   {1, 0, 0, 0},
   {1, 1, 0, 0},
